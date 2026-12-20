@@ -16,7 +16,7 @@ ${THEME_BODY_CSS}
   h1 { font-family: var(--display); font-weight: 400; font-size: 2.4rem; line-height: 1; margin: 0 0 .6rem; }
   h1 .bindu { color: var(--sindoor); }
   p { color: var(--ink-soft); margin: 0 0 1.1rem; }
-  .latin { font-weight: 600; letter-spacing: .28em; text-transform: uppercase; font-size: .62rem; color: var(--haldi); margin: 0 0 1rem; }
+  .latin { font-weight: 600; letter-spacing: .28em; text-transform: uppercase; font-size: .62rem; color: var(--accent-text); margin: 0 0 1rem; }
 </style>
 </head>
 <body>

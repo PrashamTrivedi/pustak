@@ -38,15 +38,15 @@ const PAGE_CSS = /* css */ `
   .mark .bindu { color: var(--sindoor); }
   nav { display: flex; gap: .9rem; flex-wrap: wrap; font-weight: 600; font-size: .78rem; letter-spacing: .08em; text-transform: uppercase; }
   nav a { border-bottom-color: transparent; color: var(--ink-soft); }
-  nav a:hover, nav a[aria-current="page"] { color: var(--sindoor); border-bottom-color: var(--haldi); }
-  .kicker { font-weight: 600; letter-spacing: .28em; text-transform: uppercase; font-size: .62rem; color: var(--haldi); margin: 0 0 .55rem; }
+  nav a:hover, nav a[aria-current="page"] { color: var(--link-text); border-bottom-color: var(--haldi); }
+  .kicker { font-weight: 600; letter-spacing: .28em; text-transform: uppercase; font-size: .62rem; color: var(--accent-text); margin: 0 0 .55rem; }
   h1 { font-family: var(--display); font-weight: 400; font-size: clamp(2.4rem, 8vw, 3.8rem); line-height: .95; margin: 0 0 1rem; }
   .lede { font-size: 1.18rem; color: var(--ink); margin: 0 0 1.4rem; }
   .actions { display: flex; gap: .55rem; flex-wrap: wrap; margin: 0 0 1.6rem; }
   .btn { cursor: pointer; border: 1.5px solid var(--sindoor-deep); background: var(--sindoor); color: #fdf2d8; border-radius: 3px; padding: .5rem 1rem; font-weight: 600; font-family: var(--text); font-size: .92rem; box-shadow: 0 2px 0 var(--sindoor-deep); text-decoration: none; display: inline-block; }
   a.btn { border-bottom: 0; padding-bottom: .5rem; color: #fdf2d8; }
   .btn:hover, a.btn:hover { background: var(--sindoor-deep); color: #fdf2d8; border-bottom: 0; }
-  .btn.ghost, a.btn.ghost { background: transparent; color: var(--ink); border-color: var(--rule); box-shadow: 0 2px 0 var(--rule); }
+  .btn.ghost, a.btn.ghost { background: transparent; color: var(--ink); border-color: var(--border-control); box-shadow: 0 2px 0 var(--border-control); }
   a.btn.ghost:hover, .btn.ghost:hover { background: var(--paper-2); color: var(--ink); }
   code { font-weight: 600; font-size: .88em; background: var(--paper-2); padding: .05em .35em; border-radius: 3px; }
   .leaf { background: var(--paper-2); border: 1.5px solid var(--rule); border-radius: 4px; box-shadow: var(--shadow); padding: 1.15rem 1.2rem; margin: 0 0 1.4rem; }
@@ -56,9 +56,9 @@ const PAGE_CSS = /* css */ `
   .prose ul { margin: 0 0 1.1rem; padding: 0 0 0 1.15rem; }
   .prose li { margin: 0 0 .4rem; }
   .cta { display: grid; gap: .7rem; margin: 1.8rem 0 0; }
-  .cta a.card { display: block; background: var(--paper-2); border: 1.5px solid var(--rule); border-radius: 4px; padding: .9rem 1rem; border-bottom: 1.5px solid var(--rule); box-shadow: var(--shadow); color: var(--ink); }
+  .cta a.card { display: block; background: var(--paper-2); border: 1.5px solid var(--border-control); border-radius: 4px; padding: .9rem 1rem; border-bottom: 1.5px solid var(--border-control); box-shadow: var(--shadow); color: var(--ink); }
   .cta a.card:hover { border-color: var(--sindoor); color: var(--ink); }
-  .cta a.card small { display: block; letter-spacing: .2em; text-transform: uppercase; font-size: .62rem; color: var(--haldi); margin-bottom: .25rem; }
+  .cta a.card small { display: block; letter-spacing: .2em; text-transform: uppercase; font-size: .62rem; color: var(--accent-text); margin-bottom: .25rem; }
   .cta a.card strong { font-family: var(--display); font-size: 1.35rem; font-weight: 400; }
   .note { font-size: .88rem; color: var(--ink-soft); margin: 0 0 1.1rem; }
   .give { background: var(--ink); color: #fdf2d8; border-radius: 4px; padding: 1rem 1.1rem; margin: 0 0 1.4rem; box-shadow: var(--shadow); }
@@ -66,6 +66,7 @@ const PAGE_CSS = /* css */ `
   .give p { margin: 0; font-size: .98rem; line-height: 1.5; }
   .give a { color: var(--haldi); border-bottom-color: var(--haldi); }
   .give a:hover { color: #fdf2d8; border-bottom-color: #fdf2d8; }
+  .give a:focus-visible { outline-color: var(--haldi); }
   .toast { position: fixed; left: 50%; bottom: 1.4rem; transform: translateX(-50%) translateY(8px); background: var(--ink); color: #fdf2d8; font-size: .82rem; padding: .55rem 1rem; border-radius: 5px; opacity: 0; pointer-events: none; transition: opacity .2s ease, transform .2s ease; }
   .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
 `

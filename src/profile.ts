@@ -258,15 +258,15 @@ ${THEME_FONTS}
 ${THEME_ROOT_CSS}
 ${THEME_BODY_CSS}
   .folio { max-width: 720px; margin: 0 auto; padding: clamp(1.4rem, 4vw, 3rem) 1.2rem 4rem; }
-  .latin { font-weight: 600; letter-spacing: .28em; text-transform: uppercase; font-size: .62rem; color: var(--haldi); margin: 0 0 .4rem; }
+  .latin { font-weight: 600; letter-spacing: .28em; text-transform: uppercase; font-size: .62rem; color: var(--accent-text); margin: 0 0 .4rem; }
   h1 { font-family: var(--display); font-weight: 400; font-size: clamp(2.2rem, 7vw, 3.4rem); line-height: 1; margin: 0; }
   .slug { color: var(--ink-soft); margin: .4rem 0 1.2rem; }
   .owner-banner { background: var(--paper-2); border: 1.5px solid var(--sindoor); color: var(--sindoor-deep); padding: .75rem 1rem; border-radius: 4px; margin-bottom: 1.2rem; }
   .owner-banner a { font-weight: 600; }
   .share-url { margin: 0 0 1.2rem; }
-  .share-label { display: block; font-size: .68rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--ink-faint); margin-bottom: .35rem; }
+  .share-label { display: block; font-size: .68rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--ink-muted-aa); margin-bottom: .35rem; }
   .share-row { display: flex; gap: .5rem; align-items: stretch; }
-  .share-row input { flex: 1; min-width: 0; font-family: var(--text); font-size: .88rem; padding: .5rem .65rem; border: 1.5px solid var(--rule); border-radius: 4px; background: var(--paper-2); color: var(--ink); }
+  .share-row input { flex: 1; min-width: 0; font-family: var(--text); font-size: .88rem; padding: .5rem .65rem; border: 1.5px solid var(--border-control); border-radius: 4px; background: var(--paper-2); color: var(--ink); }
   .copy-btn { cursor: pointer; border: 1.5px solid var(--sindoor-deep); background: var(--sindoor); color: #fdf2d8; border-radius: 3px; padding: .5rem .9rem; font-weight: 600; font-size: .82rem; white-space: nowrap; }
   .copy-btn:hover { background: var(--sindoor-deep); }
   .counts-strip { display: flex; gap: 1rem; flex-wrap: wrap; margin: 0 0 1.4rem; padding: .75rem 1rem; background: var(--paper-2); border: 1.5px solid var(--rule); border-radius: 4px; }
@@ -284,13 +284,13 @@ ${THEME_BODY_CSS}
   .mark { font-size: .68rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; padding: .12rem .45rem; border-radius: 3px; }
   .vis-quiet .mark { color: var(--ink); background: var(--haldi); }
   .vis-secret .mark { color: #fdf2d8; background: var(--sindoor); }
-  .empty { color: var(--ink-faint); font-style: italic; }
+  .empty { color: var(--ink-muted-aa); font-style: italic; }
   details.hidden-pages { margin-top: 1.6rem; border: 1.5px solid var(--rule); border-radius: 4px; background: var(--paper-2); }
   details.hidden-pages > summary { cursor: pointer; padding: .85rem 1rem; font-weight: 600; color: var(--ink-soft); list-style: none; }
   details.hidden-pages > summary::-webkit-details-marker { display: none; }
   details.hidden-pages > ul { padding: 0 1rem .85rem; }
   .profile-actions { display: flex; gap: 1.2rem; flex-wrap: wrap; margin-top: 2rem; padding-top: 1.2rem; border-top: 1px solid var(--rule); }
-  .profile-actions a { font-weight: 600; color: var(--sindoor); }
+  .profile-actions a { font-weight: 600; color: var(--link-text); }
   .cta { margin-top: 2rem; }
 </style>
 </head>
