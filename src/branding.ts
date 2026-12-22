@@ -14,16 +14,17 @@ function brandingBadge(): string {
 <style>
   #pustak-mark{position:fixed;right:14px;bottom:14px;z-index:2147483600;display:flex;align-items:center;
     gap:10px;padding:7px 12px;border-radius:999px;font-family:system-ui,"Mukta",sans-serif;font-size:13px;
-    line-height:1;color:#2d1f08;background:rgba(239,225,191,.92);border:1.5px solid #c9ad72;
+    line-height:1;color:#2d1f08;background:rgba(239,225,191,.92);border:1.5px solid #7a6436;
     box-shadow:0 8px 22px -14px rgba(74,51,15,.9);backdrop-filter:saturate(1.1) blur(2px);}
   /* The ID selector above out-specifies the UA [hidden] display:none rule, so
      without this the hidden attribute would not hide the mark (dismiss no-op). */
   #pustak-mark[hidden]{display:none !important;}
-  #pustak-mark-home{font-family:Georgia,serif;color:#b23018;text-decoration:none;font-weight:400;letter-spacing:.02em;}
-  #pustak-mark-login{color:#243a82;text-decoration:none;font-weight:600;border-left:1px solid #d8c08a;padding-left:10px;}
+  #pustak-mark-home{font-family:Georgia,serif;color:#9a2410;text-decoration:none;font-weight:400;letter-spacing:.02em;}
+  #pustak-mark-login{color:#243a82;text-decoration:none;font-weight:600;border-left:1px solid #7a6436;padding-left:10px;}
   #pustak-mark-login:hover{color:#8a210d;}
-  #pustak-mark-x{all:unset;cursor:pointer;color:#927a45;font-size:16px;line-height:1;padding:0 2px;}
-  #pustak-mark-x:hover{color:#b23018;}
+  #pustak-mark-x{all:unset;cursor:pointer;color:#5c4a21;font-size:16px;line-height:1;padding:0 2px;}
+  #pustak-mark-x:hover{color:#9a2410;}
+  #pustak-mark a:focus-visible,#pustak-mark-x:focus-visible{outline:2px solid #243a82;outline-offset:2px;border-radius:3px;}
   @media print{#pustak-mark{display:none !important;}}
 </style>
 <script>
