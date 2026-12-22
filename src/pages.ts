@@ -10,7 +10,8 @@ import { getUsername, isReservedSlug } from './users'
 import { landingHtml } from './landing'
 import { loadProfile, profileHtml } from './profile'
 import { notFoundResponse } from './notfound'
-import { injectOgIfMissing, socialImageUrl } from './meta'
+import { documentMeta, injectOgIfMissing, socialImageUrl } from './meta'
+import { deletePreview, getPreview, pageKeyFromPreview, previewImageUrl, PREVIEW_PREFIX } from './preview'
 import { OG_IMAGE_PATH } from './theme'
 import {
   isVisibility,
@@ -112,6 +113,14 @@ export function registerPageRoutes(app: Hono<{ Bindings: Bindings }>) {
     })
   })
 
+  // GET /_og/<key>.jpg — a page's link preview; the site card when it has none.
+  app.get(PREVIEW_PREFIX + '*', async (c) => {
+    const key = pageKeyFromPreview(toKey(c.req.path))
+    const image = key && (await getPreview(c.env, canonicalOrigin(c.env.BETTER_AUTH_URL || new URL(c.req.url).origin), key))
+    if (!image) return c.body(OG_PNG, 200, { 'content-type': 'image/png', 'cache-control': 'no-store' })
+    return c.body(image, 200, { 'content-type': 'image/jpeg', 'cache-control': 'public, max-age=86400' })
+  })
+
   // GET /_list — the signed-in user's own pages (prefix = "<slug>/").
   app.get('/_list', async (c) => {
     const session = await requireSlug(c)
@@ -165,6 +174,7 @@ export function registerPageRoutes(app: Hono<{ Bindings: Bindings }>) {
       httpMetadata: { contentType },
       customMetadata: { owner: session.email, visibility: vis },
     })
+    c.executionCtx.waitUntil(getPreview(c.env, canonicalOrigin(c.env.BETTER_AUTH_URL || new URL(c.req.url).origin), key))
     return apiJson(c, 'api_write', session, { ok: true, key, size: body.byteLength, contentType, visibility: vis }, 201)
   }
   app.put('/*', upload)
@@ -202,6 +212,7 @@ export function registerPageRoutes(app: Hono<{ Bindings: Bindings }>) {
     const existing = await c.env.BUCKET.head(key)
     if (!existing) return apiJson(c, 'api_delete', session, { error: 'Not found', key }, 404)
     await c.env.BUCKET.delete(key)
+    await deletePreview(c.env, key)
     return apiJson(c, 'api_delete', session, { ok: true, key, deleted: true }, 200)
   })
 
@@ -331,12 +342,12 @@ async function servePage(c: AppCtx, key: string): Promise<Response> {
     html = injectBranding(html, { embed, signedIn })
     if (!embed) {
       const origin = new URL(c.req.url).origin
-      const pathTitle = key.split('/').pop() || key
+      const doc = documentMeta(html)
       html = injectOgIfMissing(html, {
-        title: pathTitle,
-        description: `A page on Pustak.`,
+        title: doc.title ?? (key.split('/').pop() || key),
+        description: doc.description ?? 'A page on Pustak.',
         url: origin + c.req.path,
-        image: socialImageUrl(origin),
+        image: visibility === 'private' ? socialImageUrl(origin) : previewImageUrl(origin, key, object.etag),
       })
     }
     headers.delete('content-length')

@@ -3,6 +3,7 @@ import { describe, it } from 'node:test'
 import { EXPLAINER_PROMPT_TEXT } from './explainer'
 import { isReservedSlug } from './users'
 import {
+  EXPLAINER_AMBITION,
   fetchInstruction,
   installPromptText,
   learnPromptText,
@@ -28,6 +29,13 @@ describe('explainer prompt', () => {
     assert.equal(/Design system \(reuse this/i.test(EXPLAINER_PROMPT_TEXT), false)
     assert.match(EXPLAINER_PROMPT_TEXT, /Visual design/)
     assert.match(EXPLAINER_PROMPT_TEXT, /stock palette/)
+  })
+})
+
+describe('explainer ambition', () => {
+  it('is set in both prompts that create explainers', () => {
+    assert.equal(EXPLAINER_PROMPT_TEXT.includes(EXPLAINER_AMBITION), true)
+    assert.equal(learnPromptText(ORIGIN).includes(EXPLAINER_AMBITION), true)
   })
 })
 

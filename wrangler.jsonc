@@ -13,6 +13,10 @@
       "bucket_name": "pustak-pages"
     }
   ],
+  // Browser Run: screenshots pages for their link previews (src/preview.ts).
+  "browser": {
+    "binding": "BROWSER"
+  },
   // KV namespace for @cloudflare/workers-oauth-provider: stores OAuth grants,
   // tokens (hashed) and dynamically-registered clients.
   //   npx wrangler kv namespace create OAUTH_KV
@@ -70,6 +74,12 @@
       "name": "LOGIN_RATELIMIT_EMAIL",
       "namespace_id": "1002",
       "simple": { "limit": 3, "period": 60 }
+    },
+    {
+      // Per username: cap preview renders, which spend billed browser time.
+      "name": "PREVIEW_RATELIMIT",
+      "namespace_id": "1003",
+      "simple": { "limit": 10, "period": 60 }
     }
   ],
   "vars": {

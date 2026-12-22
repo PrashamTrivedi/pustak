@@ -61,7 +61,8 @@ and scoped to your own username slug.
 | `DELETE` | `/<username>/<path>`  | 🍪   | Delete one of *your* pages.                            |
 | `GET`    | `/_list`              | 🍪   | List *your* pages (includes `visibility`).             |
 | `GET`    | `/robots.txt`         | —    | Crawler rules.                                         |
-| `GET`    | `/_og.png`            | —    | Social-preview image.                                  |
+| `GET`    | `/_og.png`            | —    | Site-wide social card (landing, profiles, prompt pages). |
+| `GET`    | `/_og/<key>.jpg`      | —    | A stored page's link preview: a 1200×630 screenshot.   |
 
 \* Public and unlisted pages are open; private pages 404 unless you are the owner.
 
@@ -285,10 +286,11 @@ is ever logged).
 - `src/profile.ts` / `src/landing.ts` / `src/notfound.ts` / `src/meta.ts` — public surfaces and social tags.
 - `src/theme.ts` — shared Indic-pothi palette.
 - `src/branding.ts` — the injected Pustak mark for shared pages.
+- `src/preview.ts` — per-page link previews: Browser Run screenshots, cached in R2 under `_og/`.
 - `src/login-ui.ts` / `src/ui.ts` — the branded login screens and the session-based dashboard.
 - `src/explainer.ts` — the `explainer` prompt body (pedagogy; no prescribed CSS).
 - `src/prompts.ts` / `src/site-pages.ts` — `learn` / install prompt text and the
   `/install`, `/learn`, `/why` pages.
 - `migrations/` — Better Auth D1 schema + username column; `scripts/auth-gen.ts` regenerates the base schema.
-- `wrangler.jsonc` — Worker config: R2, KV, D1, service binding, vars.
+- `wrangler.jsonc` — Worker config: R2, KV, D1, Browser Run, service binding, vars.
 - `.dev.vars.example` — template for local secrets.

@@ -13,10 +13,11 @@
 import { McpServer, ResourceTemplate, acceptedContent, inputRequired } from '@modelcontextprotocol/server'
 import type { McpRequestContext } from '@modelcontextprotocol/server'
 import { getMcpAuthContext } from 'agents/mcp/server'
-import { env as workerEnv } from 'cloudflare:workers'
+import { env as workerEnv, waitUntil } from 'cloudflare:workers'
 import { z } from 'zod'
 import type { Bindings, Props } from './types'
 import { toKey } from './pages'
+import { deletePreview, getPreview } from './preview'
 import { EXPLAINER_PROMPT_TEXT } from './explainer'
 import { learnPromptText, PRODUCTION_ORIGIN } from './prompts'
 import { isVisibility, readVisibility, rewriteVisibility, visibilityForWrite, type Visibility } from './visibility'
@@ -225,6 +226,7 @@ export function createPustakMcpServer(ctx: McpRequestContext): McpServer {
         httpMetadata: { contentType: contentType || DEFAULT_CONTENT_TYPE },
         customMetadata: { owner: email(), visibility: vis },
       })
+      waitUntil(getPreview(env, origin(), key))
       return textResult(`${existing ? 'Replaced' : 'Saved'} /${key} (${content.length} bytes, ${vis}).`)
     }),
   )
@@ -255,6 +257,7 @@ export function createPustakMcpServer(ctx: McpRequestContext): McpServer {
       if (blocked) return blocked
 
       await env.BUCKET.delete(key)
+      await deletePreview(env, key)
       return textResult(`Deleted /${key}.`)
     }),
   )
