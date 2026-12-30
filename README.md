@@ -111,6 +111,9 @@ authenticated user.
   `set_visibility` (writes/deletes/visibility are ownership-checked).
   `write_page` accepts an optional `visibility` (new pages default to **unlisted**;
   overwrites keep the current state unless visibility is stated).
+  `submit_feedback` lets an agent report a problem with the server itself. Reports go
+  to the `mcp-feedback` D1 database (`FEEDBACK_DB`), shared with the maintainer's
+  other MCP servers; its schema lives in the memory-server repository.
 - **Resources:** `pustak://about`, `pustak://pages` (JSON catalogue), and the
   template `pustak://page/{+path}` (a single page's content).
 - **Prompts:** `explainer` (`src/explainer.ts`) and `learn` (`src/prompts.ts`).

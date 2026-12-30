@@ -322,7 +322,7 @@ ${THEME_ROOT_CSS}
               <div class="codeblock"><code id="mcp-json"></code><button class="mini copy" type="button" data-copy-target="mcp-json" title="copy config" aria-label="copy config">⎘</button></div>
             </div>
           </div>
-          <span class="micro">Tools · <em>whoami</em> · <em>list_pages</em> · <em>read_page</em> · <em>write_page</em> · <em>delete_page</em> · <em>set_visibility</em> &nbsp;॥&nbsp; Prompts · <em>explainer</em> · <em>learn</em></span>
+          <span class="micro">Tools · <em>whoami</em> · <em>list_pages</em> · <em>read_page</em> · <em>write_page</em> · <em>delete_page</em> · <em>set_visibility</em> · <em>submit_feedback</em> &nbsp;॥&nbsp; Prompts · <em>explainer</em> · <em>learn</em></span>
         </div>
       </details>
     </section>

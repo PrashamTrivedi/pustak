@@ -35,6 +35,12 @@
       "database_name": "pustak-auth",
       "database_id": "e58e7a85-19ee-4a00-9ca3-726a6d11bfaa",
       "migrations_dir": "migrations"
+    },
+    // Agent feedback, shared by all MCP servers. memory-server owns the schema: do not run migrations on it from here.
+    {
+      "binding": "FEEDBACK_DB",
+      "database_name": "mcp-feedback",
+      "database_id": "c78bfa53-1bb4-4c84-8d7f-e8378be67138"
     }
   ],
   // The MCP server used to run as a per-session Durable Object (McpAgent). The

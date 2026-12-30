@@ -1,7 +1,8 @@
 // The Pustak MCP server, served statelessly over Streamable HTTP at /mcp by
 // `createMcpHandler` (agents/mcp/server) on top of MCP SDK v2. The authenticated
 // user arrives as OAuth props, read via `getMcpAuthContext()`. It offers:
-//   • tools     — whoami, list_pages, read_page, write_page, delete_page, set_visibility
+//   • tools     — whoami, list_pages, read_page, write_page, delete_page, set_visibility,
+//                 submit_feedback
 //   • resources — pustak://about, pustak://pages, pustak://page/{path}
 //   • prompt    — explainer, learn (bodies in src/explainer.ts / src/prompts.ts)
 //
@@ -16,6 +17,7 @@ import { getMcpAuthContext } from 'agents/mcp/server'
 import { env as workerEnv, waitUntil } from 'cloudflare:workers'
 import { z } from 'zod'
 import type { Bindings, Props } from './types'
+import { FEEDBACK_TOOL, feedbackConfig, feedbackShape, saveFeedback } from './feedback'
 import { toKey } from './pages'
 import { deletePreview, getPreview } from './preview'
 import { EXPLAINER_PROMPT_TEXT } from './explainer'
@@ -26,6 +28,8 @@ import { mcpToolStatus, track } from './analytics'
 const DEFAULT_CONTENT_TYPE = 'text/html; charset=utf-8'
 
 const env = workerEnv as Bindings
+
+const SERVER = { name: 'pustak', version: '1.0.0' }
 
 /** Resolve a user-supplied, slug-relative path to a full R2 key under their slug. */
 function keyFor(username: string, path: string): string {
@@ -64,7 +68,7 @@ async function listPages(base: string, prefix = ''): Promise<ListedPage[]> {
  * destructive writes (see `confirm()`).
  */
 export function createPustakMcpServer(ctx: McpRequestContext): McpServer {
-  const server = new McpServer({ name: 'pustak', version: '1.0.0' })
+  const server = new McpServer(SERVER)
   const modern = ctx.era === 'modern'
 
   // OAuth props are put in AsyncLocalStorage by the handler around the whole
@@ -282,6 +286,15 @@ export function createPustakMcpServer(ctx: McpRequestContext): McpServer {
       const result = await rewriteVisibility(env.BUCKET, key, visibility)
       if (result === 'missing') return errorResult(`Not found: /${key}`)
       return textResult(`Set /${key} to ${visibility}.`)
+    }),
+  )
+
+  server.registerTool(
+    FEEDBACK_TOOL,
+    { ...feedbackConfig, inputSchema: z.object(feedbackShape) },
+    tracked(FEEDBACK_TOOL, async (report) => {
+      const result = await saveFeedback(env.FEEDBACK_DB, SERVER, report)
+      return result.saved ? textResult(`${result.message} Report id: ${result.id}`) : errorResult(result.message)
     }),
   )
 
