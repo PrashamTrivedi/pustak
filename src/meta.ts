@@ -52,7 +52,7 @@ function htmlHasOgImage(html: string): boolean {
   return /(?:property|name)\s*=\s*["']og:image["']/i.test(html)
 }
 
-function decodeEntities(s: string): string {
+export function decodeEntities(s: string): string {
   const named: Record<string, string> = { amp: '&', lt: '<', gt: '>', quot: '"', apos: "'", '#39': "'", nbsp: ' ', mdash: '—', ndash: '–', middot: '·' }
   return s.replace(/&(#?\w+);/g, (m, name) => named[name] ?? m)
 }

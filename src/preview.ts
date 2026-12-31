@@ -9,6 +9,7 @@
 // Writes render ahead of time (crawlers give up after a few seconds); pages that
 // predate this, or whose render failed, are rendered on the first request.
 import { isHtmlContentType } from './branding'
+import { maybeMarkdown } from './markdown'
 import { readVisibility } from './visibility'
 import type { Bindings } from './types'
 
@@ -30,7 +31,7 @@ export function pageKeyFromPreview(objectKey: string): string | null {
 
 /**
  * The preview for a page, rendering it if the stored one is missing or stale.
- * Null when the page has no preview (missing, private, not HTML) or the render
+ * Null when the page has no preview (missing, private, not a document) or the render
  * failed. Visibility is read on every call, so a page made private stops
  * exposing its earlier render.
  */
@@ -41,7 +42,8 @@ export async function getPreview(
 ): Promise<ArrayBuffer | ReadableStream | null> {
   const page = await env.BUCKET.head(key)
   if (!page || readVisibility(page.customMetadata) === 'private') return null
-  if (!isHtmlContentType(page.httpMetadata?.contentType ?? 'text/html')) return null
+  const contentType = page.httpMetadata?.contentType
+  if (!isHtmlContentType(contentType ?? 'text/html') && !maybeMarkdown(key, contentType)) return null
 
   const stored = await env.BUCKET.get(previewKey(key))
   if (stored?.customMetadata?.source === page.etag) return stored.body

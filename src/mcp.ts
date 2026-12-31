@@ -19,13 +19,12 @@ import { z } from 'zod'
 import type { Bindings, Props } from './types'
 import { FEEDBACK_TOOL, feedbackConfig, feedbackShape, saveFeedback } from './feedback'
 import { toKey } from './pages'
+import { defaultContentType } from './markdown'
 import { deletePreview, getPreview } from './preview'
 import { EXPLAINER_PROMPT_TEXT } from './explainer'
 import { learnPromptText, PRODUCTION_ORIGIN } from './prompts'
 import { isVisibility, readVisibility, rewriteVisibility, visibilityForWrite, type Visibility } from './visibility'
 import { mcpToolStatus, track } from './analytics'
-
-const DEFAULT_CONTENT_TYPE = 'text/html; charset=utf-8'
 
 const env = workerEnv as Bindings
 
@@ -195,8 +194,8 @@ export function createPustakMcpServer(ctx: McpRequestContext): McpServer {
         'Replacing an existing page asks for confirmation first.',
       inputSchema: z.object({
         path: z.string().describe('Slug-relative path, e.g. "explainers/intro".'),
-        content: z.string().describe('The page body (usually HTML).'),
-        contentType: z.string().optional().describe('MIME type. Defaults to text/html.'),
+        content: z.string().describe('The page body: a standalone HTML document, or Markdown, which browsers see rendered.'),
+        contentType: z.string().optional().describe('MIME type. Defaults to text/markdown for .md paths, otherwise text/html.'),
         visibility: z
           .enum(['public', 'unlisted', 'private'])
           .optional()
@@ -227,7 +226,7 @@ export function createPustakMcpServer(ctx: McpRequestContext): McpServer {
 
       const vis: Visibility = await visibilityForWrite(env.BUCKET, key, visibility)
       await env.BUCKET.put(key, content, {
-        httpMetadata: { contentType: contentType || DEFAULT_CONTENT_TYPE },
+        httpMetadata: { contentType: contentType || defaultContentType(key) },
         customMetadata: { owner: email(), visibility: vis },
       })
       waitUntil(getPreview(env, origin(), key))
@@ -347,7 +346,7 @@ export function createPustakMcpServer(ctx: McpRequestContext): McpServer {
       if (!obj) return { contents: [{ uri: uri.href, text: `Not found: /${key}` }] }
       return {
         contents: [
-          { uri: uri.href, mimeType: obj.httpMetadata?.contentType || DEFAULT_CONTENT_TYPE, text: await obj.text() },
+          { uri: uri.href, mimeType: obj.httpMetadata?.contentType || defaultContentType(key), text: await obj.text() },
         ],
       }
     },
