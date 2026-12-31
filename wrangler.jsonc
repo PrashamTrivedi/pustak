@@ -13,6 +13,10 @@
       "bucket_name": "pustak-pages"
     }
   ],
+  // Browser Run: screenshots pages for their link previews (src/preview.ts).
+  "browser": {
+    "binding": "BROWSER"
+  },
   // KV namespace for @cloudflare/workers-oauth-provider: stores OAuth grants,
   // tokens (hashed) and dynamically-registered clients.
   //   npx wrangler kv namespace create OAUTH_KV
@@ -31,6 +35,12 @@
       "database_name": "pustak-auth",
       "database_id": "e58e7a85-19ee-4a00-9ca3-726a6d11bfaa",
       "migrations_dir": "migrations"
+    },
+    // Agent feedback, shared by all MCP servers. memory-server owns the schema: do not run migrations on it from here.
+    {
+      "binding": "FEEDBACK_DB",
+      "database_name": "mcp-feedback",
+      "database_id": "c78bfa53-1bb4-4c84-8d7f-e8378be67138"
     }
   ],
   // The MCP server used to run as a per-session Durable Object (McpAgent). The
@@ -70,6 +80,12 @@
       "name": "LOGIN_RATELIMIT_EMAIL",
       "namespace_id": "1002",
       "simple": { "limit": 3, "period": 60 }
+    },
+    {
+      // Per username: cap preview renders, which spend billed browser time.
+      "name": "PREVIEW_RATELIMIT",
+      "namespace_id": "1003",
+      "simple": { "limit": 10, "period": 60 }
     }
   ],
   "vars": {

@@ -18,6 +18,10 @@ export function mcpEndpoint(origin: string): string {
   return canonicalOrigin(origin) + '/mcp'
 }
 
+/** The bar for every explainer, shared by the `explainer` and `learn` prompts. */
+export const EXPLAINER_AMBITION =
+  "I want this explainer to be the most elaborately, insanely amazing explainer you've ever seen, with all sorts of graphics, transitions, interactions, whatever you want. I believe you can make it amazing because you have taste and you have the ability. Good luck."
+
 /** Agent instructions: add the Pustak MCP server to the current client. */
 export function installPromptText(origin: string): string {
   const base = canonicalOrigin(origin)
@@ -93,6 +97,8 @@ Not a generic lecture. A sharp, situated insight: a technique, a mental model, a
 Then create a self-contained interactive HTML explainer/artifact that teaches it. The artifact IS the deliverable — meant to be opened and used, not a wall of chat markdown.
 
 ## How to build the page
+
+${EXPLAINER_AMBITION}
 
 - One HTML file. Inline all CSS and JS. No CDNs, no webfonts that require a network.
 - Design it for this topic. Do **not** use a stock "explainer" palette or a prescribed template look. Type, color, layout, and motion should come from the idea.

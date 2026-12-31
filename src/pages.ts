@@ -3,14 +3,17 @@
 // private) in R2 customMetadata; absence is unlisted. Writes/deletes/listing
 // are authenticated by the browser SESSION and scoped to the caller's own slug.
 import { Hono, type Context } from 'hono'
-import { dashboardHtml, SWAGGER_HTML, openApiSpec } from './ui'
+import { dashboardHtml } from './dashboard'
+import { SWAGGER_HTML, openApiSpec } from './ui'
 import { injectBranding, isHtmlContentType } from './branding'
 import { getSessionUser } from './session'
 import { getUsername, isReservedSlug } from './users'
 import { landingHtml } from './landing'
 import { loadProfile, profileHtml } from './profile'
+import { defaultContentType, isMarkdown, markdownCsp, markdownPageHtml, maybeMarkdown, MARKDOWN_CONTENT_TYPE } from './markdown'
 import { notFoundResponse } from './notfound'
-import { injectOgIfMissing, socialImageUrl } from './meta'
+import { documentMeta, injectOgIfMissing, socialImageUrl } from './meta'
+import { deletePreview, getPreview, pageKeyFromPreview, previewImageUrl, PREVIEW_PREFIX } from './preview'
 import { OG_IMAGE_PATH } from './theme'
 import {
   isVisibility,
@@ -27,8 +30,6 @@ import { canonicalOrigin, PROMPT_MD_SLUGS, promptMarkdown } from './prompts'
 import { handlePosthogProxy, POSTHOG_PROXY_PREFIX, track, type CaptureEvent } from './analytics'
 
 type AppCtx = Context<{ Bindings: Bindings }>
-
-const DEFAULT_CONTENT_TYPE = 'text/html; charset=utf-8'
 
 // One-time legacy redirects: the owner's pre-slug pages moved under their slug.
 const LEGACY_REDIRECTS: Array<[from: string, to: string]> = [
@@ -112,6 +113,14 @@ export function registerPageRoutes(app: Hono<{ Bindings: Bindings }>) {
     })
   })
 
+  // GET /_og/<key>.jpg — a page's link preview; the site card when it has none.
+  app.get(PREVIEW_PREFIX + '*', async (c) => {
+    const key = pageKeyFromPreview(toKey(c.req.path))
+    const image = key && (await getPreview(c.env, canonicalOrigin(c.env.BETTER_AUTH_URL || new URL(c.req.url).origin), key))
+    if (!image) return c.body(OG_PNG, 200, { 'content-type': 'image/png', 'cache-control': 'no-store' })
+    return c.body(image, 200, { 'content-type': 'image/jpeg', 'cache-control': 'public, max-age=86400' })
+  })
+
   // GET /_list — the signed-in user's own pages (prefix = "<slug>/").
   app.get('/_list', async (c) => {
     const session = await requireSlug(c)
@@ -160,11 +169,12 @@ export function registerPageRoutes(app: Hono<{ Bindings: Bindings }>) {
     const body = await c.req.arrayBuffer()
     if (body.byteLength === 0) return apiJson(c, 'api_write', session, { error: 'Empty body. Send the page content as the request body.' }, 400)
     const vis = await visibilityForWrite(c.env.BUCKET, key, stated)
-    const contentType = c.req.header('content-type') || DEFAULT_CONTENT_TYPE
+    const contentType = c.req.header('content-type') || defaultContentType(key)
     await c.env.BUCKET.put(key, body, {
       httpMetadata: { contentType },
       customMetadata: { owner: session.email, visibility: vis },
     })
+    c.executionCtx.waitUntil(getPreview(c.env, canonicalOrigin(c.env.BETTER_AUTH_URL || new URL(c.req.url).origin), key))
     return apiJson(c, 'api_write', session, { ok: true, key, size: body.byteLength, contentType, visibility: vis }, 201)
   }
   app.put('/*', upload)
@@ -202,6 +212,7 @@ export function registerPageRoutes(app: Hono<{ Bindings: Bindings }>) {
     const existing = await c.env.BUCKET.head(key)
     if (!existing) return apiJson(c, 'api_delete', session, { error: 'Not found', key }, 404)
     await c.env.BUCKET.delete(key)
+    await deletePreview(c.env, key)
     return apiJson(c, 'api_delete', session, { ok: true, key, deleted: true }, 200)
   })
 
@@ -320,27 +331,73 @@ async function servePage(c: AppCtx, key: string): Promise<Response> {
   const headers = new Headers()
   object.writeHttpMetadata(headers)
   headers.set('etag', object.httpEtag)
-  if (!headers.has('content-type')) headers.set('content-type', DEFAULT_CONTENT_TYPE)
+  if (!headers.has('content-type')) headers.set('content-type', defaultContentType(key))
   const robots = robotsHeaderFor(visibility)
   if (robots) headers.set('X-Robots-Tag', robots)
 
   const embed = c.req.query('pustak-embed') === '1'
-  if (isHtmlContentType(headers.get('content-type') ?? undefined)) {
-    let html = await object.text()
+  const contentType = headers.get('content-type') ?? undefined
+  let text: string | undefined
+  if (maybeMarkdown(key, contentType)) {
+    text = await object.text()
+    if (isMarkdown(key, contentType, text)) return serveMarkdown(c, { key, source: text, etag: object.etag, visibility, headers, embed })
+  }
+  if (isHtmlContentType(contentType)) {
+    let html = text ?? (await object.text())
     const signedIn = !!(await getSessionUser(c.env, c.req.raw))
     html = injectBranding(html, { embed, signedIn })
     if (!embed) {
       const origin = new URL(c.req.url).origin
-      const pathTitle = key.split('/').pop() || key
+      const doc = documentMeta(html)
       html = injectOgIfMissing(html, {
-        title: pathTitle,
-        description: `A page on Pustak.`,
+        title: doc.title ?? (key.split('/').pop() || key),
+        description: doc.description ?? 'A page on Pustak.',
         url: origin + c.req.path,
-        image: socialImageUrl(origin),
+        image: visibility === 'private' ? socialImageUrl(origin) : previewImageUrl(origin, key, object.etag),
       })
     }
     headers.delete('content-length')
     return new Response(html, { headers })
   }
-  return new Response(object.body, { headers })
+  return new Response(text ?? object.body, { headers })
+}
+
+/**
+ * Markdown, rendered for browsers and verbatim for everyone else, so agents and
+ * curl keep getting the source. `?raw=1` is the source as plain text, which every
+ * browser displays rather than downloads.
+ */
+async function serveMarkdown(
+  c: AppCtx,
+  page: { key: string; source: string; etag: string; visibility: Visibility; headers: Headers; embed: boolean },
+): Promise<Response> {
+  const { key, source, headers, embed } = page
+  headers.delete('content-length')
+  headers.set('Vary', 'Accept')
+  headers.set('X-Content-Type-Options', 'nosniff')
+  if (c.req.query('raw') === '1') {
+    headers.set('content-type', 'text/plain; charset=utf-8')
+    return new Response(source, { headers })
+  }
+  if (!c.req.header('accept')?.includes('text/html')) {
+    headers.set('content-type', MARKDOWN_CONTENT_TYPE)
+    return new Response(source, { headers })
+  }
+
+  const origin = new URL(c.req.url).origin
+  const nonce = crypto.randomUUID()
+  const html = markdownPageHtml({
+    key,
+    source,
+    url: origin + c.req.path,
+    image: page.visibility === 'private' ? socialImageUrl(origin) : previewImageUrl(origin, key, page.etag),
+    nonce,
+    embed,
+  })
+  const signedIn = !!(await getSessionUser(c.env, c.req.raw))
+  headers.delete('etag') // names the source, not this rendering
+  headers.set('content-type', 'text/html; charset=utf-8')
+  headers.set('Content-Security-Policy', markdownCsp(nonce))
+  headers.set('Vary', 'Accept, Cookie')
+  return new Response(injectBranding(html, { embed, signedIn, nonce }), { headers })
 }

@@ -1,13 +1,15 @@
 import assert from 'node:assert/strict'
 import { describe, it } from 'node:test'
 import { injectBranding } from './branding'
+import { dashboardHtml } from './dashboard'
 import { landingHtml } from './landing'
 import { loginPage } from './login-ui'
+import { markdownPageHtml } from './markdown'
 import { notFoundHtml } from './notfound'
 import { buildProfileModel, profileHtml } from './profile'
 import { installHtml, learnHtml, whyHtml } from './site-pages'
 import { THEME_BODY_CSS, THEME_FOCUS_CSS, THEME_ROOT_CSS } from './theme'
-import { SWAGGER_HTML, dashboardHtml } from './ui'
+import { SWAGGER_HTML } from './ui'
 
 function relativeLuminance(hex: string): number {
   const m = /^#([0-9a-f]{2})([0-9a-f]{2})([0-9a-f]{2})$/i.exec(hex.trim())
@@ -96,6 +98,7 @@ describe('shared tokens and focus-visible rules across rendered pages', () => {
 
   const pages: Array<[string, string]> = [
     ['dashboard', dashboardHtml('alice', 'alice@example.com')],
+    ['markdown', markdownPageHtml({ key: 'alice/notes.md', source: '# Notes\n\nHello world.', url: 'https://pustak.example/alice/notes.md', image: 'https://pustak.example/_og/alice/notes.md', nonce: 'test-nonce', embed: false })],
     ['swagger', SWAGGER_HTML],
     ['login', loginPage({ step: 'email', action: '/_login' })],
     ['landing', landingHtml('https://pustak.example')],
@@ -126,8 +129,8 @@ describe('shared tokens and focus-visible rules across rendered pages', () => {
   it('preserves dark-surface gold highlights on landing, site pages, dashboard, and profile', () => {
     assert.ok(landingHtml('https://pustak.example').includes('.proof small { display: block; letter-spacing: .2em; text-transform: uppercase; font-size: .62rem; color: var(--haldi);'))
     assert.ok(installHtml('https://pustak.example').includes('.give .l { display: block; letter-spacing: .2em; text-transform: uppercase; font-size: .62rem; color: var(--haldi);'))
-    assert.ok(dashboardHtml('alice', 'alice@example.com').includes('.toast b { color: var(--haldi); font-weight: 600; }'))
-    assert.ok(dashboardHtml('alice', 'alice@example.com').includes('code { font-family: var(--text); font-weight: 600; background: var(--haldi); color: #2d1f08;'))
+    assert.ok(dashboardHtml('alice', 'alice@example.com').includes('.code button { background: none; border: 0; color: #f0c877;'))
+    assert.ok(dashboardHtml('alice', 'alice@example.com').includes('.code button:focus-visible { outline-color: var(--haldi); }'))
     assert.ok(sampleProfile.includes('.vis-quiet .mark { color: var(--ink); background: var(--haldi); }'))
   })
 

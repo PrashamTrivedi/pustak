@@ -1,11 +1,15 @@
 // The "explainer" MCP prompt body, served verbatim by src/mcp.ts.
 // Pedagogy and interaction catalog only — no prescribed palette. Forcing a
 // default CSS is how an HTML skill ruins the format (see /why).
+import { EXPLAINER_AMBITION } from './prompts'
+
 export const EXPLAINER_PROMPT_TEXT = `# Explainer Generator
 
 Take a concept (text the user wants explained, a topic, a paste of docs/code) and produce one self-contained interactive HTML file that teaches it — progressive sections, live demos the reader can poke, diagrams, and callouts. The artifact IS the deliverable; it is meant to be opened and read, not to feed a prompt back to the model.
 
 Think "the explanation a great teacher would build if they could make any interactive widget" — not a slide deck, not a wall of text.
+
+${EXPLAINER_AMBITION}
 
 ## When to use
 
@@ -80,6 +84,8 @@ Do **not** reuse a stock palette, a GitHub-dark theme, or any prescribed "explai
 
 Design the page for this topic. Type, color, layout, and motion should come from what is being taught. Two chapters of the same book should match each other; two unrelated explainers should not.
 
+- Go all out on graphics, transitions and motion, and aim all of it at the idea: the spectacle should be the explanation, not wallpaper behind it.
+- Make the opening screen land on load, without a scroll or click. Pustak screenshots the top 1200×630 as the page's link preview.
 - Reading-first. A single column around 760px is a good default, not a law.
 - Live preview means live: every control calls one updateAll() that re-renders. No submit buttons for state changes.
 - Animate state changes (transition / keyframes) so cause → effect is visible, not instant-snap.
@@ -110,7 +116,7 @@ Then look at the screenshot. Blank/error/cramped → fix and re-render. For inte
 - External dependencies (Tailwind CDN, charting libs, web fonts). Inline everything; it must work offline forever.
 - A template look. If this page could be swapped onto another topic by changing the title, the design failed.
 - Burying the big idea under setup. Lead with it.
-- Decoration over explanation. Animations and gradients serve comprehension; they're not the point.
+- Spectacle that teaches nothing. Be as elaborate as you like, but if an effect could be removed without losing understanding or delight, aim it at the idea or cut it.
 - Claiming done without rendering. You didn't see it → it's not done.
 - Topic explainer wearing the source's title. Given an article or book, teaching the general topic from memory instead of the author's actual argument. Fetch/use the source; mark knowledge fills with context callouts.
 - Orphan chapter pages. Slices with no hub — always finish with an index/spine page that links every chapter.`
