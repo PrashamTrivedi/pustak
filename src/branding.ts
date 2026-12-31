@@ -4,7 +4,7 @@
 // of reading (fixed, low-profile, one-tap dismiss that is remembered locally).
 
 /** The self-contained badge markup injected into served HTML pages. */
-function brandingBadge(): string {
+function brandingBadge(nonce?: string): string {
   return /* html */ `
 <div id="pustak-mark" data-pustak-branding hidden>
   <a id="pustak-mark-home" href="/_browse" title="पुस्तक · Pustak">॥ पुस्तक ॥</a>
@@ -26,7 +26,7 @@ function brandingBadge(): string {
   #pustak-mark-x:hover{color:#b23018;}
   @media print{#pustak-mark{display:none !important;}}
 </style>
-<script>
+<script${nonce ? ` nonce="${nonce}"` : ''}>
 (function(){
   try{
     var el=document.getElementById('pustak-mark');
@@ -48,12 +48,12 @@ function brandingBadge(): string {
  * The badge invites anonymous visitors to sign in / create an account, so it is
  * skipped for viewers who are already signed in — they'd have no reason to see
  * a "Sign in / Create account" prompt — and for `?pustak-embed=1` (iframe/OG)
- * previews that must not carry chrome.
+ * previews that must not carry chrome. `nonce` is for pages served with a script CSP.
  */
-export function injectBranding(html: string, opts: { signedIn?: boolean; embed?: boolean } = {}): string {
+export function injectBranding(html: string, opts: { signedIn?: boolean; embed?: boolean; nonce?: string } = {}): string {
   if (opts.embed || opts.signedIn) return html
   if (html.includes('data-pustak-branding')) return html // never double-inject
-  const badge = brandingBadge()
+  const badge = brandingBadge(opts.nonce)
   const idx = html.toLowerCase().lastIndexOf('</body>')
   if (idx === -1) return html + badge
   return html.slice(0, idx) + badge + html.slice(idx)

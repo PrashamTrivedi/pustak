@@ -1,6 +1,6 @@
 # Pustak
 
-A tiny Cloudflare Worker that stores standalone HTML pages in R2 and serves them.
+A tiny Cloudflare Worker that stores standalone HTML and Markdown pages in R2 and serves them.
 Built with [Hono](https://hono.dev). Live at **https://pustak.prashamhtrivedi.app**.
 
 Each user signs in (passwordless email + OTP) and picks a unique **username
@@ -70,12 +70,28 @@ and scoped to your own username slug.
 (cross-slug writes → 403).
 
 The Worker stores whatever `Content-Type` you send and replays it on `GET`
-(defaults to `text/html; charset=utf-8`). Paths beginning with `_` and the
+(defaults to `text/markdown` for `.md` paths, otherwise `text/html; charset=utf-8`). Paths beginning with `_` and the
 OAuth/auth routes are reserved and cannot be used as slugs or stored as pages.
+
+### Markdown pages
+
+Markdown is stored as you sent it and rendered on read. A page counts as Markdown
+when its type is `text/markdown` or its path ends in `.md` / `.markdown` (unless the
+body is an HTML document).
+
+- **Browsers** (`Accept` includes `text/html`) get a themed reading page with a
+  contents list, link previews and a copy button. Frontmatter `title` and
+  `description` are used for the page's metadata.
+- **Everything else** (agents, `curl`) gets the source as `text/markdown`.
+- **`?raw=1`** returns the source as plain text to anyone who may open the page.
+
+Raw HTML in Markdown is allowed, but scripts never run: tags such as `<script>` and
+`<iframe>` are escaped, and a nonce-based Content Security Policy blocks the rest.
 
 ## Pages & dashboard
 
 - **`/`** — signed-out landing (proof + sign-in as the second step); signed-in dashboard.
+  The dashboard remembers your sort order in this browser (`localStorage`, `pustak:sort`).
 - **`/why`** — why HTML artifacts, with a link to Thariq Shihipar's gallery, and why Pustak.
 - **`/install`** — a prompt you give an agent so it installs the MCP server.
   `/install.md` is the same instructions as markdown. Copy-for-agent pastes
@@ -290,7 +306,9 @@ is ever logged).
 - `src/theme.ts` — shared Indic-pothi palette.
 - `src/branding.ts` — the injected Pustak mark for shared pages.
 - `src/preview.ts` — per-page link previews: Browser Run screenshots, cached in R2 under `_og/`.
-- `src/login-ui.ts` / `src/ui.ts` — the branded login screens and the session-based dashboard.
+- `src/markdown.ts` — the Markdown viewer: detection, rendering, and its script policy.
+- `src/dashboard.ts` / `src/login-ui.ts` — the session-based dashboard and the branded login screens.
+- `src/ui.ts` — Swagger UI and the OpenAPI spec.
 - `src/explainer.ts` — the `explainer` prompt body (pedagogy; no prescribed CSS).
 - `src/prompts.ts` / `src/site-pages.ts` — `learn` / install prompt text and the
   `/install`, `/learn`, `/why` pages.

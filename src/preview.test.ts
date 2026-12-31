@@ -51,7 +51,7 @@ describe('getPreview', () => {
   })
 
   it('never opens the browser for missing, private, non-HTML or rate-limited pages', async () => {
-    for (const opts of [{ visibility: 'private' }, { contentType: 'text/markdown' }, { allowed: false }]) {
+    for (const opts of [{ visibility: 'private' }, { contentType: 'application/json' }, { allowed: false }]) {
       const { env, shots } = fakeEnv(opts)
       assert.equal(await getPreview(env, ORIGIN, KEY), null)
       assert.equal(shots.length, 0)
