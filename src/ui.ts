@@ -1,4 +1,5 @@
 // The API reference at /_docs: Swagger UI (intended to be temporary) and its spec.
+import { THEME_FOCUS_CSS, THEME_ROOT_CSS } from './theme'
 
 /** Swagger UI shell (loaded from CDN), pointed at /_openapi.json. Temporary. */
 export const SWAGGER_HTML = /* html */ `<!doctype html>
@@ -12,7 +13,8 @@ export const SWAGGER_HTML = /* html */ `<!doctype html>
 <link href="https://fonts.googleapis.com/css2?family=Rozha+One&family=Mukta:wght@400;500;600&display=swap" rel="stylesheet" />
 <link rel="stylesheet" href="https://unpkg.com/swagger-ui-dist@5/swagger-ui.css" />
 <style>
-  :root { --paper:#e7d3a0; --ink:#2d1f08; --sindoor:#b23018; --haldi:#c4881a; --rule:#c9ad72; }
+${THEME_ROOT_CSS}
+${THEME_FOCUS_CSS}
   body { margin: 0; background: var(--paper); }
   .swagger-ui .topbar { display: none; }
   .vivaran {
@@ -20,14 +22,14 @@ export const SWAGGER_HTML = /* html */ `<!doctype html>
     border-bottom: 1.5px solid var(--sindoor); box-shadow: 0 3px 0 -1.5px var(--sindoor);
     background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.16'/%3E%3C/svg%3E");
   }
-  .vivaran .back { font-family: "Mukta", sans-serif; font-weight: 600; font-size: .66rem; letter-spacing: .24em; text-transform: uppercase; color: var(--sindoor); text-decoration: none; }
+  .vivaran .back { font-family: "Mukta", sans-serif; font-weight: 600; font-size: .66rem; letter-spacing: .24em; text-transform: uppercase; color: var(--link-text); text-decoration: none; }
   .vivaran h1 { font-family: "Rozha One", serif; font-weight: 400; font-size: clamp(2.4rem,8vw,4.4rem); margin: .35rem 0 0; color: var(--ink); }
   .vivaran h1 .bindu { color: var(--sindoor); }
-  .vivaran p { font-family: "Mukta", sans-serif; font-weight: 600; font-size: .66rem; letter-spacing: .22em; text-transform: uppercase; color: var(--haldi); margin: .45rem 0 0; }
+  .vivaran p { font-family: "Mukta", sans-serif; font-weight: 600; font-size: .66rem; letter-spacing: .22em; text-transform: uppercase; color: var(--accent-text); margin: .45rem 0 0; }
   .swagger-ui, .swagger-ui .info .title, .swagger-ui .opblock-tag, .swagger-ui .info p { color: var(--ink); font-family: "Mukta", sans-serif; }
   .swagger-ui .info { margin: 1.6rem 0; }
   .swagger-ui .scheme-container { background: transparent; box-shadow: none; border-bottom: 1.5px solid var(--rule); }
-  .swagger-ui .btn.authorize { border-color: var(--sindoor); color: var(--sindoor); }
+  .swagger-ui .btn.authorize { border-color: var(--sindoor); color: var(--link-text); }
   .swagger-ui .btn.authorize svg { fill: var(--sindoor); }
   body { background-image: radial-gradient(130% 70% at 50% 0%, #efe1bd 0%, transparent 55%); }
 </style>

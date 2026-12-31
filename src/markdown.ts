@@ -172,11 +172,10 @@ ${THEME_BODY_CSS}
   body { background-image: none; }
   .bar { display: flex; align-items: center; gap: .5rem 1rem; flex-wrap: wrap; padding: .7rem clamp(1rem, 3vw, 2rem); border-bottom: 1.5px solid var(--sindoor); }
   .bar .mark { font-family: var(--display); font-weight: 400; font-size: 1.5rem; line-height: 1.3; border: 0; }
-  .bar .path { flex: 1; min-width: 0; color: var(--ink-soft); overflow-wrap: anywhere; }
-  .bar button, .bar .raw { font: 600 .9rem/1.4 var(--text); color: var(--ink); background: none; border: 1.5px solid var(--rule); border-radius: 3px; padding: .35rem .8rem; cursor: pointer; }
+  .bar .path { flex: 1; min-width: 0; color: var(--ink-muted-aa); overflow-wrap: anywhere; }
+  .bar button, .bar .raw { font: 600 .9rem/1.4 var(--text); color: var(--ink); background: none; border: 1.5px solid var(--border-control); border-radius: 3px; padding: .35rem .8rem; cursor: pointer; }
   .bar button:hover, .bar .raw:hover { border-color: var(--sindoor); color: var(--sindoor-deep); }
   @media (max-width: 640px) { .bar .path { order: 1; flex-basis: 100%; } .bar .mark { margin-right: auto; } }
-  :focus-visible { outline: 2px solid var(--neel); outline-offset: 2px; }
 
   .desk { display: grid; grid-template-columns: minmax(0, 50rem); justify-content: center; gap: 1.2rem 2.5rem; padding: clamp(1rem, 3vw, 2.5rem) clamp(.6rem, 3vw, 2rem) 5rem; }
   .leaf { background: #f8efd8; padding: clamp(1.4rem, 5vw, 3.5rem) clamp(1.2rem, 6vw, 4rem); border-inline: 5px double var(--sindoor); overflow-wrap: break-word; font-size: 1.09rem; line-height: 1.7; }
@@ -184,7 +183,7 @@ ${THEME_BODY_CSS}
   .contents ul { list-style: none; margin: .5rem 0 0; padding: 0; font-size: .95rem; line-height: 1.4; }
   .contents li { margin: .5rem 0; }
   .contents .d3 { padding-left: 1rem; }
-  .contents a { color: var(--ink-soft); font-weight: 400; border: 0; }
+  .contents a { color: var(--ink-muted-aa); font-weight: 400; border: 0; }
   .contents a:hover { color: var(--sindoor-deep); }
   @media (min-width: 1100px) {
     .desk.with-contents { grid-template-columns: 14rem minmax(0, 50rem); }
@@ -198,7 +197,7 @@ ${THEME_BODY_CSS}
   .leaf h2 { font-size: 1.75rem; color: var(--sindoor); margin: 2.4rem 0 .7rem; }
   .leaf h3 { font-size: 1.3rem; margin: 1.9rem 0 .5rem; }
   .leaf h4, .leaf h5, .leaf h6 { font-size: 1.05rem; margin: 1.6rem 0 .4rem; }
-  .anchor { margin-left: .4em; border: 0; font-family: var(--text); font-size: .75em; color: var(--ink-soft); opacity: 0; }
+  .anchor { margin-left: .4em; border: 0; font-family: var(--text); font-size: .75em; color: var(--ink-muted-aa); opacity: 0; }
   :is(h1, h2, h3, h4, h5, h6):hover > .anchor, .anchor:focus-visible { opacity: 1; }
   .leaf p, .leaf ul, .leaf ol, .leaf blockquote, .leaf pre, .leaf table, .leaf details { margin: 0 0 1.1rem; }
   .leaf li { margin: .25rem 0; }
@@ -207,7 +206,7 @@ ${THEME_BODY_CSS}
   .leaf li::marker { color: var(--sindoor); }
   .leaf li:has(> input[type=checkbox]) { list-style: none; margin-left: -1.5rem; }
   .leaf input[type=checkbox] { accent-color: var(--sindoor); margin-right: .4rem; }
-  .leaf blockquote { margin-inline: 0; padding: .1rem 0 .1rem 1.3rem; border-left: 3px solid var(--haldi); color: var(--ink-soft); }
+  .leaf blockquote { margin-inline: 0; padding: .1rem 0 .1rem 1.3rem; border-left: 3px solid var(--haldi); color: var(--ink-muted-aa); }
   .leaf blockquote > :last-child { margin-bottom: 0; }
   .leaf code { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; font-size: .86em; background: var(--paper-2); padding: .12em .35em; border-radius: 3px; }
   .leaf pre { background: var(--ink); color: #f5e6c4; padding: 1rem 1.2rem; border-radius: 4px; overflow-x: auto; line-height: 1.55; }

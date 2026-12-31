@@ -1,5 +1,6 @@
 // Branded login screens shared by the OAuth /authorize flow and the standalone
 // /_login page. Same Indic-pothi palette as the rest of Pustak.
+import { THEME_FOCUS_CSS, THEME_ROOT_CSS } from './theme'
 
 type Step = 'email' | 'code' | 'username' | 'consent' | 'done'
 
@@ -40,9 +41,8 @@ const SHELL_HEAD = /* html */ `<meta charset="utf-8" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Rozha+One&family=Mukta:wght@400;500;600;700&display=swap" rel="stylesheet" />
 <style>
-  :root{--paper:#e7d3a0;--paper-2:#efe1bf;--ink:#2d1f08;--ink-soft:#6b5524;--ink-faint:#927a45;
-    --sindoor:#b23018;--sindoor-deep:#8a210d;--haldi:#c4881a;--neel:#243a82;--rule:#c9ad72;
-    --display:"Rozha One",Georgia,serif;--text:"Mukta",system-ui,sans-serif;}
+${THEME_ROOT_CSS}
+${THEME_FOCUS_CSS}
   *{box-sizing:border-box;}
   body{margin:0;min-height:100vh;color:var(--ink);background-color:var(--paper);font-family:var(--text);
     display:flex;align-items:center;justify-content:center;padding:24px;
@@ -54,25 +54,28 @@ const SHELL_HEAD = /* html */ `<meta charset="utf-8" />
   h1{font-family:var(--display);font-weight:400;font-size:2.6rem;line-height:1;margin:0;color:var(--ink);}
   h1 .bindu{color:var(--sindoor);}
   .latin{font-family:var(--text);font-weight:600;letter-spacing:.34em;text-transform:uppercase;font-size:.62rem;
-    color:var(--haldi);margin:.5rem 0 0;}
+    color:var(--accent-text);margin:.5rem 0 0;}
   .subtitle{color:var(--ink-soft);font-size:.92rem;margin:.9rem 0 0;}
   .rule{display:flex;align-items:center;gap:.7rem;margin:1.2rem 0 1.1rem;color:var(--sindoor);}
   .rule .line{flex:1;height:0;border-top:1.5px solid var(--sindoor);box-shadow:0 3px 0 -1.5px var(--sindoor);opacity:.6;}
   .rule .hole{width:11px;height:11px;border:1.5px solid var(--sindoor);border-radius:50%;opacity:.6;}
   label{display:block;font-weight:600;font-size:.82rem;color:var(--ink-soft);margin:0 0 6px;}
   input[type=email],input[type=text]{width:100%;padding:11px 13px;font-family:var(--text);font-size:1rem;color:var(--ink);
-    background:#fbf3dc;border:1.5px solid var(--rule);border-radius:5px;outline:none;}
+    background:#fbf3dc;border:1.5px solid var(--border-control);border-radius:5px;}
+  input::placeholder{color:var(--ink-muted-aa);}
   input:focus{border-color:var(--sindoor);box-shadow:0 0 0 3px rgba(178,48,24,.14);}
   input[name=code]{letter-spacing:.4em;font-size:1.3rem;text-align:center;font-weight:700;}
-  .slugrow{display:flex;align-items:stretch;border:1.5px solid var(--rule);border-radius:5px;background:#fbf3dc;overflow:hidden;}
+  .slugrow{display:flex;align-items:stretch;border:1.5px solid var(--border-control);border-radius:5px;background:#fbf3dc;overflow:hidden;}
   .slugrow:focus-within{border-color:var(--sindoor);box-shadow:0 0 0 3px rgba(178,48,24,.14);}
-  .slugpre{display:flex;align-items:center;padding:0 4px 0 11px;font-size:.82rem;color:var(--ink-faint);white-space:nowrap;}
+  .slugrow:has(input:focus-visible){outline:2px solid var(--neel);outline-offset:2px;}
+  .slugpre{display:flex;align-items:center;padding:0 4px 0 11px;font-size:.82rem;color:var(--ink-muted-aa);white-space:nowrap;}
   .slugrow input{border:0;border-radius:0;padding-left:2px;font-weight:600;}
   .slugrow input:focus{box-shadow:none;}
+  .slugrow input:focus-visible{outline:none;}
   button{margin-top:16px;width:100%;padding:12px;font-family:var(--text);font-weight:700;font-size:1rem;letter-spacing:.02em;
     color:#fdf3da;background:var(--sindoor);border:none;border-radius:5px;cursor:pointer;box-shadow:0 10px 22px -14px var(--sindoor-deep);}
   button:hover{background:var(--sindoor-deep);}
-  .hint{color:var(--ink-faint);font-size:.8rem;margin:14px 0 0;}
+  .hint{color:var(--ink-muted-aa);font-size:.8rem;margin:14px 0 0;}
   .hint a{color:var(--neel);text-decoration:none;font-weight:600;}
   .hint a:hover{color:var(--sindoor-deep);}
   .err{background:#f6dcc9;border:1.5px solid var(--sindoor);color:var(--sindoor-deep);border-radius:5px;

@@ -24,10 +24,10 @@ ${posthogKey ? posthogSnippet(posthogKey) : ''}
 ${THEME_ROOT_CSS}
 ${THEME_BODY_CSS}
   .folio { max-width: 640px; margin: 0 auto; padding: clamp(2rem, 6vw, 4.5rem) 1.2rem 4rem; }
-  .invocation { font-family: var(--display); color: var(--sindoor); margin: 0 0 .3rem; }
+  .invocation { font-family: var(--display); color: var(--link-text); margin: 0 0 .3rem; }
   h1 { font-family: var(--display); font-weight: 400; font-size: clamp(3.4rem, 14vw, 6.5rem); line-height: .85; margin: 0; }
   h1 .bindu { color: var(--sindoor); }
-  .latin { font-weight: 600; letter-spacing: .34em; text-transform: uppercase; font-size: .68rem; color: var(--haldi); margin: .6rem 0 1.4rem; }
+  .latin { font-weight: 600; letter-spacing: .34em; text-transform: uppercase; font-size: .68rem; color: var(--accent-text); margin: .6rem 0 1.4rem; }
   .problem { font-size: 1.25rem; color: var(--ink); margin: 0 0 1.6rem; }
   .beats { list-style: none; padding: 0; margin: 0 0 1.8rem; display: grid; gap: .7rem; }
   .beats li { background: var(--paper-2); border: 1.5px solid var(--rule); border-radius: 4px; padding: .85rem 1rem; box-shadow: var(--shadow); }
